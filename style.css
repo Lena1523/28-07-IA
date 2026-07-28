@@ -1,0 +1,167 @@
+@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+:root{
+    --cor-fundo: #01080E;
+    --cor-principal: #0B0D20;
+    --cor-secundaria: #212333;
+    --cor-destaque: #2BDEFD;
+    --cor-texto: #D7F9FF;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: 'Inter', sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 100vh;
+}
+
+.caixa-principal{
+    background-color: var(--cor-principal);
+
+    width: 90%;
+    max-width: 700px;
+
+    padding: 30px;
+
+    border-radius: 20px;
+
+    text-align: center;
+
+    box-shadow: 0 0 20px rgba(43, 222, 253, 0.2);
+}
+
+h1{
+    color: var(--cor-destaque);
+
+    margin-bottom: 20px;
+
+    font-family: 'Chakra Petch', sans-serif;
+}
+
+.tela-inicial p{
+    margin-bottom: 20px;
+
+    line-height: 1.6;
+}
+
+.caixa-perguntas{
+    font-size: 22px;
+
+    margin-bottom: 20px;
+
+    font-family: 'Chakra Petch', sans-serif;
+}
+
+.caixa-alternativas{
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+}
+
+button{
+    background-color: var(--cor-secundaria);
+    color: var(--cor-texto);
+
+    border: none;
+    border-radius: 15px;
+
+    padding: 15px;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+    animation: aparecer 0.5s ease;
+}
+
+/* hover */
+
+button:hover{
+    background-color: var(--cor-destaque);
+    color: var(--cor-principal);
+
+    transform: scale(1.05);
+
+    box-shadow: 0 0 15px var(--cor-destaque);
+}
+
+/* clique */
+
+button:active{
+    transform: scale(0.95);
+}
+
+/* botão iniciar pulsando */
+
+.iniciar-btn{
+    animation: pulse 2s infinite;
+}
+
+.iniciar-btn:hover{
+    animation: none;
+}
+
+/* resultado */
+
+.caixa-resultado{
+    display: none;
+
+    margin-top: 20px;
+}
+
+.caixa-resultado.mostrar{
+    display: block;
+}
+
+.texto-resultado{
+    line-height: 1.6;
+
+    margin-bottom: 20px;
+}
+
+/* animações */
+
+@keyframes aparecer{
+
+    from{
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes pulse{
+
+    0%{
+        box-shadow: 0 0 0 0 rgba(43, 222, 253, 0.7);
+    }
+
+    70%{
+        box-shadow: 0 0 0 15px rgba(43, 222, 253, 0);
+    }
+
+    100%{
+        box-shadow: 0 0 0 0 rgba(43, 222, 253, 0);
+    }
+
+}
